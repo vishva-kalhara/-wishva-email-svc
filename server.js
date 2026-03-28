@@ -52,6 +52,7 @@ app.post("/api/v1/emails", async (req, res) => {
 
         const info = await transporter.sendMail(mailOptions);
 
+        console.log("Email sent --> " + JSON.stringify(req.body));
         return res.status(200).json({
             message: "Email sent successfully",
             messageId: info.messageId,
